@@ -456,11 +456,11 @@ button.tg[data-on="1"]::before{box-shadow:none}
 <canvas id="c" role="img" aria-label="Modelo 3D del campus EAFIT y su entorno"></canvas>
 <div id="lbs"></div>
 <div id="load">Cargando modelo…</div>
-<div class="p" id="layers"><h1>EAFIT y entorno</h1><div class="s">Modelo original · IFC · metros</div><div id="lg"></div></div>
+<div class="p" id="layers"><h1>EAFIT y entorno</h1><div class="s">Modelo original, IFC, metros</div><div id="lg"></div></div>
 <div class="p" id="views"><button data-v="aerial">Aérea</button><button data-v="top">Cenital</button><button data-v="campus">Campus</button><button id="flowBtn" title="Animar el sentido de la energía">Flujo: sí</button><button id="colBtn" title="Colorear subestaciones y enlaces BT por tipo de componente o por subestación">Color: por subestación</button><button id="selBtn" title="Activar o desactivar el modo de selección">Selección: sí</button><button id="lbBtn" title="Mostrar u ocultar nombres">Nombres: sí</button><button id="theme" title="Cambiar tema">Tema: auto</button><button id="aboutBtn" title="Alcance y limitaciones del modelo">ⓘ Acerca</button></div>
 <div id="compass" title="Norte"><svg viewBox="0 0 44 44"><g id="needle"><path d="M22 6 L27 24 L22 21 L17 24 Z" fill="#FF6700"/><path d="M22 38 L27 24 L22 21 L17 24 Z" fill="#8a95a3" opacity=".8"/></g><text x="22" y="5.2" text-anchor="middle" font-size="6" font-weight="700" fill="#FF6700" style="display:none">N</text></svg></div>
 <div class="p" id="tb" role="group" aria-label="Fecha y hora"><div class="tbtop"><button id="tbPlay" type="button" aria-label="Reproducir" title="Reproducir / pausar">▶</button><div class="rd"><b id="tbDate"></b><span id="tbTime"></span><span id="tbN"></span></div></div><div class="tbc"><div class="lab">Al reproducir avanza</div><div class="seg" id="tbMode" role="group" aria-label="Qué avanza al reproducir"><button type="button" class="on" data-m="c" title="Avanzan el día y la hora al mismo tiempo">Día + hora</button><button type="button" data-m="d" title="Recorre solo las horas del día elegido">Solo horas</button><button type="button" data-m="y" title="Recorre solo los días del año, a la hora elegida">Solo días</button></div><div class="lab">Velocidad</div><div class="seg" id="tbSpd" role="group" aria-label="Velocidad de reproducción"><button type="button" data-s="3" title="1 día = 8 s">×1</button><button type="button" class="on" data-s="12" title="1 día = 2 s">×4</button><button type="button" data-s="48" title="1 día = 0,5 s">×16</button><button type="button" data-s="192" title="8 días por segundo (≈ 45 s el año)">×64</button></div></div><div class="tbm"><label for="tbDay">Día del año</label><div><input id="tbDay" type="range" min="0" max="364" step="1" value="0"><div class="tk" id="tbMon"></div></div><label for="tbHour">Hora del día</label><div><input id="tbHour" type="range" min="0" max="1439" step="1" value="600"><div class="tk" id="tbHrs"></div></div></div><div class="tbi"><div id="tbSun" title="Posición solar astronómica (NOAA) para EAFIT: lat 6,200° N, lon 75,578° O, UTC−5. Sin nubes ni refracción atmosférica."></div></div></div>
-<div class="p" id="dm" role="region" aria-label="Demanda de la subestación principal"><div class="dh"><div><h2>Demanda subestación principal</h2><div class="ds">Toda la demanda de EAFIT · datos horarios reconstruidos</div></div><button id="dmMin" type="button" title="Compactar o expandir" aria-label="Compactar panel de demanda">▾</button><button id="dmX" type="button" title="Ocultar panel de demanda" aria-label="Ocultar panel de demanda">×</button></div><div class="dr"><div><span id="dmV">—</span><span id="dmU" title="Potencia media de la hora (kWh consumidos en esa hora)">kW</span></div><div class="dq"><div id="dmH"></div><div id="dmD"></div></div></div><div id="dmW">Valor muy bajo respecto al patrón: conviene revisar el dato</div><div class="db"><svg id="dmC" viewBox="0 0 354 158" role="img" aria-label="Curva de demanda horaria del día"></svg><div class="dl"><span><i></i><b id="dmL1">Día</b></span><span><i class="rf"></i><span id="dmL2" style="display:inline;font-size:inherit;text-transform:none;letter-spacing:0"></span></span></div><div class="dst"><div><span>Pico del día</span><b id="dmPk"></b></div><div><span>Mínimo del día</span><b id="dmMn"></b></div><div><span>Energía del día</span><b id="dmE"></b></div><div><span>Factor de carga</span><b id="dmFc" title="Demanda media / demanda pico del día"></b></div></div><div class="dyt">Energía diaria del año · clic para ir a un día</div><svg id="dmY" viewBox="0 0 354 52" role="img" aria-label="Energía diaria durante el año"></svg></div></div>
+<div class="p" id="dm" role="region" aria-label="Demanda de la subestación principal"><div class="dh"><div><h2>Demanda subestación principal</h2><div class="ds">Toda la demanda de EAFIT, con datos horarios reconstruidos</div></div><button id="dmMin" type="button" title="Compactar o expandir" aria-label="Compactar panel de demanda">▾</button><button id="dmX" type="button" title="Ocultar panel de demanda" aria-label="Ocultar panel de demanda">×</button></div><div class="dr"><div><span id="dmV">—</span><span id="dmU" title="Potencia media de la hora (kWh consumidos en esa hora)">kW</span></div><div class="dq"><div id="dmH"></div><div id="dmD"></div></div></div><div id="dmW">Valor muy bajo respecto al patrón: conviene revisar el dato</div><div class="db"><svg id="dmC" viewBox="0 0 354 158" role="img" aria-label="Curva de demanda horaria del día"></svg><div class="dl"><span><i></i><b id="dmL1">Día</b></span><span><i class="rf"></i><span id="dmL2" style="display:inline;font-size:inherit;text-transform:none;letter-spacing:0"></span></span></div><div class="dst"><div><span>Pico del día</span><b id="dmPk"></b></div><div><span>Mínimo del día</span><b id="dmMn"></b></div><div><span>Energía del día</span><b id="dmE"></b></div><div><span>Factor de carga</span><b id="dmFc" title="Demanda media / demanda pico del día"></b></div></div><div class="dyt">Energía diaria del año</div><svg id="dmY" viewBox="0 0 354 52" role="img" aria-label="Energía diaria durante el año"></svg></div></div>
 <div class="p" id="info"><div class="ip"><span class="m">Arrastra para orbitar, rueda para acercar. Selección activa: pasa el cursor para resaltar y haz clic en un edificio, subestación, generador, planta solar, enlace o árbol para ver su información.</span></div></div>
 <div class="p" id="about" role="dialog" aria-label="Acerca del modelo"><button class="x" id="aboutX" aria-label="Cerrar">✕</button><div id="aboutBody"></div></div>
 <script src="three.min.js"></script>
@@ -492,7 +492,7 @@ async function decode(){
   const s=atob(t),bin=new Uint8Array(s.length);for(let i=0;i<s.length;i++)bin[i]=s.charCodeAt(i);
   const buf=await inflate(bin);
   const jl=new DataView(buf).getUint32(0,true);
-  const meta=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,jl)));
+  const meta=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,jl)));try{(meta.buildings||[]).forEach(b=>{if(b&&b.n)b.n=b.n.replace(/\s*·\s*/g," - ");if(b&&b.o)b.o=b.o.replace(/\s*·\s*/g," - ")});}catch(e){}
   const base=4+((jl+3)&~3);
   const get=(d,T)=>new T(buf,base+d[0],d[1]/T.BYTES_PER_ELEMENT);
   return {meta,get};
@@ -677,11 +677,11 @@ const GENS=[
  {n:6,kw:110,mk:"PERKINS",b:"Bloque 38",id:317,off:[0,0],loc:"ok",sub:8},
  {n:7,kw:80,mk:"ONAN",b:"Sede Rionegro Llanogrande",out:true},
  {n:8,kw:100,mk:"JOHN DEERE",b:"Bloque 18",id:107,off:[9,6],loc:"ok",sub:6},
- {n:9,kw:174,mk:"OLYMPIAN (motor Perkins)",b:"Sede Idiomas · Bloque 1G",id:160,off:[12,-7],loc:"ok",sub:10},
- {n:10,kw:2000,mk:"CUMMINS C2000D6",b:"Bloque 19 · shelter exterior",id:254,ext:true,loc:"ok",sub:1,mt:true}
+ {n:9,kw:174,mk:"OLYMPIAN (motor Perkins)",b:"Sede Idiomas, Bloque 1G",id:160,off:[12,-7],loc:"ok",sub:10},
+ {n:10,kw:2000,mk:"CUMMINS C2000D6",b:"Bloque 19, shelter exterior",id:254,ext:true,loc:"ok",sub:1,mt:true}
 ];
 const SOL=[
- {b:"Bloque 1 · Idiomas",id:160,dc:113.77,ac:84},
+ {b:"Bloque 1 - Idiomas",id:160,dc:113.77,ac:84},
  {b:"Bloque 19",id:254,dc:72,ac:54},
  {b:"Bloque 20",id:314,dc:134.89,ac:110}
 ];
@@ -703,7 +703,7 @@ const BLK={"13":261,"14":82,"15":222,"16":1,"17":282,"18":107,"19":254,"20":314,
 const BLKN={"TT":"torre técnica","36":"36 (cafetería norte)","CP":"cafetería principal","5":"5 (coliseo)","2":"2 (Coliseo Los Guayabos)","4":"4 (piscina)"};
 const BLKPT={"40":[-58,360]};   // sin edificio en el modelo: punto aproximado
 const COL_NOTE="el Coliseo Los Guayabos (Bloque 2) lo suministra esta subestación, ubicada en Idiomas (indicado por el usuario)";
-const CAF_NOTE="la «cafetería norte» es la del Bloque 36 · Cafeterías (corregido por el usuario)";
+const CAF_NOTE="la «cafetería norte» es la del Bloque 36 - Cafeterías (corregido por el usuario)";
 const TT_NOTE="«torre técnica» = edificio «biblioteca ascensores» (supuesto)";
 let focusBT=()=>{},PULSEFN=()=>false,FLOWTOG=()=>{};
 {const rcd=new THREE.Raycaster(),DN=new THREE.Vector3(0,-1,0),O=new THREE.Vector3();
@@ -836,7 +836,7 @@ focusBT=S=>{for(const o of partsBT){const on=!S||o.userData.a===S,b=o.userData.o
 SUBS.tot44=0;
  const tot=SUBS.reduce((a,s)=>a+(s.v.startsWith("44")?0:s.k),0),tot44=SUBS.reduce((a,s)=>a+(s.v.startsWith("44")?s.k:0),0);
  SUBS.tot=tot;SUBS.tot44=tot44;
- add("subs","Subestaciones eléctricas (11)","#8e24aa",parts,"11 · "+fint(tot44+tot)+" kVA");
+ add("subs","Subestaciones eléctricas (11)","#8e24aa",parts,fint(tot44+tot)+" kVA");
  
  add("mt13","Alimentadores MT 13,2 kV desde S1","#e8590c",partsMT,partsMT.filter(o=>o.geometry.type==="TubeGeometry"&&!o.userData.op).length+" tramos");
  add("bt","Servicio BT 208 V","#1e88e5",partsBT,SUBS.reduce((a,s)=>a+s.links,0)+" enlaces");
@@ -887,14 +887,14 @@ for(const k of ["eafit","others","pitch","bridge","subs","mt13","bt","gens","sol
   l.dataset.k=k;l.firstChild.onchange=e=>{L.objs.forEach(o=>o.visible=e.target.checked);R.shadowMap.needsUpdate=true;req();placeLabels()};lg.appendChild(l);}
 {const l=lg.querySelector("[data-k=subs]"),d=document.createElement("div");d.dataset.sr=1;d.style.cssText="display:none;flex-wrap:wrap;gap:3px;margin:1px 0 5px 18px";
  d.innerHTML=SUBS.map(s=>{const h="#"+s.col.toString(16).padStart(6,"0"),r=(s.col>>16)&255,g=(s.col>>8)&255,b=s.col&255,dark=(0.299*r+0.587*g+0.114*b)>150;
-  return `<span data-sn="${s.n}" title="S${s.n} · ${esc(s.b)} · ${fint(s.k)} kVA" style="font-size:10px;font-weight:700;line-height:15px;padding:0 5px;border-radius:4px;background:${h};color:${dark?"#222":"#fff"}">S${s.n}</span>`;}).join("");l.after(d);const d2=document.createElement("div");d2.dataset.st=1;d2.style.cssText="display:flex;flex-wrap:wrap;gap:3px;margin:1px 0 5px 18px";
+  return `<span data-sn="${s.n}" title="S${s.n}, ${esc(s.b)}, ${fint(s.k)} kVA" style="font-size:10px;font-weight:700;line-height:15px;padding:0 5px;border-radius:4px;background:${h};color:${dark?"#222":"#fff"}">S${s.n}</span>`;}).join("");l.after(d);const d2=document.createElement("div");d2.dataset.st=1;d2.style.cssText="display:flex;flex-wrap:wrap;gap:3px;margin:1px 0 5px 18px";
  d2.innerHTML='<span style="font-size:10px;font-weight:700;line-height:15px;padding:0 5px;border-radius:4px;background:#c62828;color:#fff">S1 principal</span><span style="font-size:10px;font-weight:700;line-height:15px;padding:0 5px;border-radius:4px;background:#8e24aa;color:#fff">S2–S11</span>';l.after(d2);}
 layers.contour.obj.visible=false;lg.querySelector("[data-k=contour] input").checked=false;
 {const G=[["Campus",["eafit","others","pitch","bridge"]],["Red eléctrica",["subs","mt13","bt","gens","solar"]],["Entorno",["road","rail","water","terrain","contour","trees"]]];
  const els={};lg.querySelectorAll(":scope>label[data-k]").forEach(l=>{const a=[l];let n=l.nextElementSibling;while(n&&n.tagName!=="LABEL"){a.push(n);n=n.nextElementSibling;}els[l.dataset.k]=a;});
  G.forEach(([t,ks])=>{const sec=document.createElement("section");sec.className="lgs";
   const h=document.createElement("div");h.className="lgh";
-  h.innerHTML='<button class="lgt" aria-expanded="true" title="Plegar o desplegar"><span class="cv">▾</span>'+t+'</button><span class="lga"><button data-a="1" title="Mostrar todas las capas de esta sección">todo</button> · <button data-a="0" title="Ocultar todas las capas de esta sección">nada</button></span>';
+  h.innerHTML='<button class="lgt" aria-expanded="true" title="Plegar o desplegar"><span class="cv">▾</span>'+t+'</button><span class="lga"><button data-a="1" title="Mostrar todas las capas de esta sección">todo</button> <button data-a="0" title="Ocultar todas las capas de esta sección">nada</button></span>';
   const b=document.createElement("div");b.className="lgb";ks.forEach(k=>els[k].forEach(e=>b.appendChild(e)));
   sec.append(h,b);lg.appendChild(sec);
   const tg=h.querySelector(".lgt");tg.onclick=()=>{const o=tg.getAttribute("aria-expanded")==="true";tg.setAttribute("aria-expanded",o?"false":"true");b.style.display=o?"none":"";};
@@ -947,9 +947,9 @@ let LFOC=null;
    el.addEventListener("click",ev=>{ev.stopPropagation();if(SEL.on)select(key,null,false);});
    el.addEventListener("pointerenter",()=>{if(SEL.on)setHover(getEnt(key));});el.addEventListener("pointerleave",()=>setHover(null));
    LBL.push({el,x,y,z,a,h:44,w:34,k,ref,pin:1,key});};
- for(const S of SUBS)mk("Subestación S"+S.n+(S.n===1?" (principal)":"")+" · "+S.b+(S.loc==="pend"?" (por confirmar)":""),"#"+S.col.toString(16).padStart(6,"0"),S,"subs",S.x,S.yTop+2,S.z,1e7-S.n,"sub","S"+S.n,"s:"+S.n);
- for(const G of GENS){if(G.out)continue;mk("Generador G"+G.n+" · "+fint(G.kw)+" kW · "+G.b,"#b0bec5",G,"gens",G.x,G.yTop+4,G.z,9e6-G.n,"gen","G"+G.n,"g:"+G.n);}
- SOL.forEach((P,i)=>mk("Planta solar · "+fmt(P.dc,2)+" kWp · "+P.b,"#fbc02d",P,"solar",P.x,P.yTop,P.z,8e6,"sol","","p:"+i));
+ for(const S of SUBS)mk("Subestación S"+S.n+(S.n===1?" (principal)":"")+", "+S.b+(S.loc==="pend"?" (por confirmar)":""),"#"+S.col.toString(16).padStart(6,"0"),S,"subs",S.x,S.yTop+2,S.z,1e7-S.n,"sub","S"+S.n,"s:"+S.n);
+ for(const G of GENS){if(G.out)continue;mk("Generador G"+G.n+", "+fint(G.kw)+" kW, "+G.b,"#b0bec5",G,"gens",G.x,G.yTop+4,G.z,9e6-G.n,"gen","G"+G.n,"g:"+G.n);}
+ SOL.forEach((P,i)=>mk("Planta solar, "+fmt(P.dc,2)+" kWp, "+P.b,"#fbc02d",P,"solar",P.x,P.yTop,P.z,8e6,"sol","","p:"+i));
  // pines de un mismo edificio: se reparten en un anillo fijo (coordenadas del mundo) para que no se tapen ni cambien con la cámara
  {const P=LBL.filter(l=>l.pin),done=new Set();
   for(const l of P){if(done.has(l))continue;const g=P.filter(m=>!done.has(m)&&Math.hypot(m.x-l.x,m.z-l.z)<14);
@@ -977,10 +977,10 @@ $("lbBtn").onclick=()=>{lbOn=!lbOn;$("lbBtn").textContent="Nombres: "+(lbOn?"sí
  $("aboutBody").innerHTML=`<h2>Acerca de este modelo</h2>
  <h3>Edificios EAFIT (${st.eafit}) — un solo color</h3><ul>
  <li>${nU} con tag OSM «university», ${nX} indicados por el usuario (OSM «yes» o «house») y ${nP} incluidos <b>automáticamente</b> por estar dentro del perímetro del campus (casco de los edificios EAFIT + 8 m, solo OSM «yes»). Estos ${nP} son por confirmar.</li>
- <li>Al oriente de la Av. Las Vegas (Parque Los Guayabos), indicados por el usuario: Bloque 1 · Idiomas EAFIT (${esc(idi)}) y Bloque 2 · Coliseo Los Guayabos (Building 127).</li>
+ <li>Al oriente de la Av. Las Vegas (Parque Los Guayabos), indicados por el usuario: Bloque 1 - Idiomas EAFIT (${esc(idi)}) y Bloque 2 - Coliseo Los Guayabos (Building 127).</li>
  <li>Casas de La Aguacatala 2 (Casa 4, 5, 6, 7, 8 y 10, más el Building 174 como segundo cuerpo de la Casa 10): están fuera del perímetro del campus pero se marcan como EAFIT por indicación del usuario.</li>
  <li>${st.courts} edificios (${esc(cn)}) se reclasificaron como canchas por indicación del usuario y se dibujan como placas bajas (~0,35 m).</li>
- <li>Correcciones del usuario: «Casa 9» es el Building 323; el que OSM llama «Casa 9» (Building 125) es el Bloque 12 · Centro de Desarrollo Artístico; las porterías 3, 6 y 7 son los Building 159, 294 y 138 (la 6 se movió a la posición del antiguo árbol #359); ${st.demoted} edificios (Building 306, 297, 279, 249, 24, 95 y el «Bloque 12 Departamento de desarrollo artístico» de OSM, que quedó sin nombre) se sacaron de EAFIT. Nombres confirmados por el usuario: Bloque 12 = Centro de Desarrollo Artístico, Bloque 22 = edificio de cargas, Bloque 31 = Domo de visitantes (Building 278). Se eliminaron ${st.deleted} edificios (Building 248 y 52, que estaban sobre la vía, y Building 171, 200, 114 y 57). Se agregaron el Bloque 5 (coliseo) y el Bloque 4 (piscina), que no existen en OSM, como cajas aproximadas entre las dos porterías Las Vegas (ubicación tomada de un croquis del usuario). Alturas ajustadas: Bloque 20 a 7 niveles (casi igual que el 19), «entrada 25» a 2 niveles y el ex-«Bloque 12 Departamento…» (ahora sin nombre y fuera de EAFIT) a 4 niveles.</li></ul>
+ <li>Correcciones del usuario: «Casa 9» es el Building 323; el que OSM llama «Casa 9» (Building 125) es el Bloque 12 - Centro de Desarrollo Artístico; las porterías 3, 6 y 7 son los Building 159, 294 y 138 (la 6 se movió a la posición del antiguo árbol #359); ${st.demoted} edificios (Building 306, 297, 279, 249, 24, 95 y el «Bloque 12 Departamento de desarrollo artístico» de OSM, que quedó sin nombre) se sacaron de EAFIT. Nombres confirmados por el usuario: Bloque 12 = Centro de Desarrollo Artístico, Bloque 22 = edificio de cargas, Bloque 31 = Domo de visitantes (Building 278). Se eliminaron ${st.deleted} edificios (Building 248 y 52, que estaban sobre la vía, y Building 171, 200, 114 y 57). Se agregaron el Bloque 5 (coliseo) y el Bloque 4 (piscina), que no existen en OSM, como cajas aproximadas entre las dos porterías Las Vegas (ubicación tomada de un croquis del usuario). Alturas ajustadas: Bloque 20 a 7 niveles (casi igual que el 19), «entrada 25» a 2 niveles y el ex-«Bloque 12 Departamento…» (ahora sin nombre y fuera de EAFIT) a 4 niveles.</li></ul>
  <h3>Todos los edificios (${B.length})</h3><ul>
  <li>La <b>altura es estimada</b>: en los ${B.length} edificios es 3 m × número de niveles (no es una medición).</li>
  <li>${gen} de ${B.length} no tienen nombre en OSM; ${tiny} tienen una huella menor a 10 m² y podrían ser ruido.</li>
@@ -994,7 +994,7 @@ $("lbBtn").onclick=()=>{lbOn=!lbOn;$("lbBtn").textContent="Nombres: "+(lbOn?"sí
 
  <h3>Subestaciones eléctricas (11)</h3><ul>
  <li>Datos tomados del Excel «Subestaciones_EAFIT.xlsx»: potencia instalada ${fint(SUBS.tot44)} kVA en 44/13,2 kV (S1 y S2) y ${fint(SUBS.tot)} kVA en 13,2/208 V; plantas eléctricas ${fint(SUBS.reduce((a,s)=>a+(s.pl||0),0))} kW; ${fint(SUBS.reduce((a,s)=>a+(s.tab||0),0))} tableros de BT (la planta de 455 kW, celda combinada de S5 y S6 en el Excel, se contó una vez).</li>
- <li>Ubicación: S1, S3, S4, S6, S7 y S11 dentro de los Bloques 19, 13, 18, 30 y 20; la «cafetería norte» que atiende S7 es la del Bloque 36. S10 (1G) está en el Bloque 1 · Idiomas por indicación del usuario y solo atiende ese bloque. S5 (Bloque 3) y S8 (Bloque 32) se pusieron sobre edificios <b>supuestos</b>. S2 (Parqueadero Sur) y S9 (Bloque 40) no tienen edificio en el modelo y están en puntos aproximados (marcador translúcido, «?»).</li>
+ <li>Ubicación: S1, S3, S4, S6, S7 y S11 dentro de los Bloques 19, 13, 18, 30 y 20; la «cafetería norte» que atiende S7 es la del Bloque 36. S10 (1G) está en el Bloque 1 - Idiomas por indicación del usuario y solo atiende ese bloque. S5 (Bloque 3) y S8 (Bloque 32) se pusieron sobre edificios <b>supuestos</b>. S2 (Parqueadero Sur) y S9 (Bloque 40) no tienen edificio en el modelo y están en puntos aproximados (marcador translúcido, «?»).</li>
  <li>Los enlaces BT 208 V salen de la columna «bloques atendidos» del Excel. La red de media tensión (13,2 kV) sale de S1, la subestación principal de 6.000 kVA, hacia todas las demás, según indicación del usuario (el Excel no trae esa topología). Los trazos son rutas ortogonales esquemáticas con pulsos animados que indican el sentido (botón «Flujo»), no la ruta real de los cables.</li></ul>
  <h3>Respaldo diésel y generación solar</h3><ul>
  <li>Grupos electrógenos (lista del usuario): ${fint(GENS.tot)} kW en total, ${fint(GENS.totCampus)} kW dentro del campus; el de 80 kW ONAN de la sede Rionegro Llanogrande está fuera del modelo. Cada grupo se une con un enlace dorado a la subestación que respalda. Cada subestación se muestra resaltando el edificio que la contiene (banda y contorno del color de la subestación en la base), un conducto que sube por la fachada y una insignia con su número, bloque y potencia; S2 y S9, sin edificio en el modelo, usan un marcador. Los grupos son contenedores al pie del bloque. Los de los Bloques 13 y 32 (263 kW) difieren del Excel de subestaciones (210 kW).</li>
@@ -1002,7 +1002,7 @@ $("lbBtn").onclick=()=>{lbOn=!lbOn;$("lbBtn").textContent="Nombres: "+(lbOn?"sí
  <h3>Modo selección</h3><ul>
  <li>Pasa el cursor sobre un elemento para resaltarlo (aparece un rótulo con su nombre); haz clic para seleccionarlo: se ilumina con pulso, un anillo se expande en el suelo y se abre una ficha con sus datos.</li>
  <li>Los elementos relacionados se resaltan con un tono más suave (p. ej. al elegir una subestación: el edificio que la aloja, los bloques que atiende y sus grupos electrógenos). Las etiquetas de la ficha son enlaces: clic para saltar a ese elemento (la cámara se acerca) y cursor encima para previsualizarlo.</li>
- <li>Colores por tipo (etiquetas con barra de color, p. ej. «Subestación S1 · Bloque 19» = componentes eléctricos; etiquetas simples = bloques): subestación (morado; la principal S1, en rojo), alimentador MT (naranja), servicio BT (azul), generador diésel (ámbar) y planta solar (verde azulado). El botón «Color» permite volver a distinguir cada subestación con su propio color. Al seleccionar, solo quedan visibles las etiquetas de lo relacionado y la ficha muestra primero los datos clave.</li>
+ <li>Colores por tipo (etiquetas con barra de color, p. ej. «Subestación S1, Bloque 19» = componentes eléctricos; etiquetas simples = bloques): subestación (morado; la principal S1, en rojo), alimentador MT (naranja), servicio BT (azul), generador diésel (ámbar) y planta solar (verde azulado). El botón «Color» permite volver a distinguir cada subestación con su propio color. Al seleccionar, solo quedan visibles las etiquetas de lo relacionado y la ficha muestra primero los datos clave.</li>
  <li>«Enfocar» o doble clic acerca la cámara; Esc o clic en el vacío limpian la selección; el botón «Selección» activa o desactiva el modo.</li></ul>
  <h3>Referencia</h3><ul><li>IFC en metros locales; las coordenadas E/N que muestra el visor están en EPSG:32618 (UTM 18N).</li></ul>`;
  const ab=$("about"),tg=on=>ab.classList.toggle("on",on);
@@ -1014,7 +1014,7 @@ const utm=(x,y)=>[MC.E+MC.s*(MC.xa*x-MC.xo*y),MC.N+MC.s*(MC.xo*x+MC.xa*y)];
 const NAMES={terrain:"Terreno",road:"Vía",rail:"Ferrocarril",water:"Agua"};
 const h6=c=>"#"+c.toString(16).padStart(6,"0");
 const SEL={on:true,cur:null,hov:null,shown:new Set(),ent:new Map(),ring:null};
-const IDLE='<div class="ip"><span class="m">Selección activa: pasa el cursor para resaltar y haz clic en un edificio, subestación, generador, planta solar, enlace o árbol para ver su información. Doble clic: acercar la cámara · Esc: limpiar.</span></div>';
+const IDLE='<div class="ip"><span class="m">Selección activa: pasa el cursor para resaltar y haz clic en un edificio, subestación, generador, planta solar, enlace o árbol para ver su información. Doble clic: acercar la cámara, Esc: limpiar.</span></div>';
 const OFFTXT='<div class="ip"><span class="m">Selección desactivada: el clic ya no resalta ni muestra datos. Actívala con el botón «Selección».</span></div>';
 let SELFN=()=>false;
 const TYPEC={sub:0x8e24aa,sub1:0xc62828,gen:0x455a64,sol:0xfbc02d,bt:0x1e88e5,mt:0xe8590c};
@@ -1062,10 +1062,10 @@ SELFN=now=>{
 // ---- chips y textos auxiliares ----
 const bname=id=>{const b=meta.buildings[id];return b?(GENERIC.test(b.n)?"Edificio sin nombre":b.n.charAt(0).toUpperCase()+b.n.slice(1)):"Edificio";};
 const blkLbl=k=>BLKN[k]?(/^\d/.test(BLKN[k])?"Bloque "+BLKN[k]:BLKN[k].charAt(0).toUpperCase()+BLKN[k].slice(1)):"Bloque "+k;
-const chipS=S=>({k:"s:"+S.n,l:"S"+S.n+" · "+fint(S.k)+" kVA",c:h6(S.col)});
+const chipS=S=>({k:"s:"+S.n,l:"S"+S.n+" "+fint(S.k)+" kVA",c:h6(S.col)});
 const chipB=(id,l)=>({k:"b:"+id,l:esc(l||bname(id)),c:"#c98b4d"});
-const chipG=G=>({k:"g:"+G.n,l:"G"+G.n+" · "+fint(G.kw)+" kW",c:"#455a64"});
-const chipP=i=>({k:"p:"+i,l:"Planta solar · "+fmt(SOL[i].dc,2)+" kWp",c:"#fbc02d"});
+const chipG=G=>({k:"g:"+G.n,l:"G"+G.n+" "+fint(G.kw)+" kW",c:"#455a64"});
+const chipP=i=>({k:"p:"+i,l:"Planta solar "+fmt(SOL[i].dc,2)+" kWp",c:"#fbc02d"});
 const uniq=a=>{const s=new Set();return a.filter(i=>!s.has(i.k)&&s.add(i.k));};
 // ---- constructores de entidades ----   rows: [etiqueta, valor, 1 = dato secundario (plegado)]
 function bEnt(id){const o=bobj(id);if(!o)return null;
@@ -1078,7 +1078,7 @@ function bEnt(id){const o=bobj(id);if(!o)return null;
   if(refT)rows.push(["Referencia","«"+esc(refT)+"»",1]);
   const tag=lay==="courts"?"Reclasificado como cancha por indicación del usuario (en OSM: yes)"
    :lay==="eafit"?(b.nw?"":b.o?"Nombre corregido por indicación del usuario (en OSM: «"+esc(b.o)+"»)":b.u?"":b.x?"Clasificado como EAFIT por indicación del usuario (en OSM: "+esc(b.t)+")":b.p?"Incluido como EAFIT por estar dentro del perímetro del campus (criterio automático, por confirmar)":"")
-   :b.d?"Indicado por el usuario como NO perteneciente a EAFIT"+(b.o?" · el nombre de OSM «"+esc(b.o)+"» se retiró":""):"";
+   :b.d?"Indicado por el usuario como NO perteneciente a EAFIT"+(b.o?", el nombre de OSM «"+esc(b.o)+"» se retiró":""):"";
   const notes=[];if(lay!=="courts")notes.push("Altura estimada: 3 m × niveles.");
   if(tag)notes.push(tag);if(b.nw)notes.push("Agregado por indicación del usuario; huella y altura aproximadas");else if(b.e)notes.push("Altura ajustada por indicación del usuario");
   if(b.a<10)notes.push("Huella menor a 10 m²: posible ruido en OSM");
@@ -1091,7 +1091,7 @@ function bEnt(id){const o=bobj(id);if(!o)return null;
     tris.forEach((t,k)=>pos.set(src.subarray(9*t,9*t+9),9*k));const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));return [new THREE.Mesh(g)];},
    vis:()=>o.visible};}
 function sEnt(S){const hv=S.v.startsWith("44"),y=v=>v==null?"N/A":esc(v);
-  const loc=S.loc==="ok"?"edificio confirmado por el nombre del bloque":S.loc==="usr"?"Bloque 1 · Idiomas EAFIT (indicado por el usuario); sus conexiones son solo dentro de ese bloque":S.loc==="sup"?"edificio <b>supuesto</b> (por confirmar)":"<b>ubicación aproximada, por confirmar</b> (no hay edificio asociado en el modelo)";
+  const loc=S.loc==="ok"?"edificio confirmado por el nombre del bloque":S.loc==="usr"?"Bloque 1 - Idiomas EAFIT (indicado por el usuario); sus conexiones son solo dentro de ese bloque":S.loc==="sup"?"edificio <b>supuesto</b> (por confirmar)":"<b>ubicación aproximada, por confirmar</b> (no hay edificio asociado en el modelo)";
   const rows=[["Potencia",fint(S.k)+" kVA"],["Tensión",hv?y(S.v)+" kV":"13,2 kV / 208 V"],["Planta eléctrica",S.pl!=null?fint(S.pl)+" kW":"N/A"],["Atiende",esc(S.at)],
    ["Montaje","interior, seco",1],["Celda de remonte",y(S.rem),1],["Seccionador",y(S.sec),1],["Medidores EPM",y(S.epm),1],["PME",y(S.pme),1],
    ["Celda de transferencia",S.tr==="M.T."?"M.T.":S.tr?esc(S.tr)+" A":"N/A",1],["Tableros BT",y(S.tab),1]];
@@ -1103,7 +1103,7 @@ function sEnt(S){const hv=S.v.startsWith("44"),y=v=>v==null?"N/A":esc(v);
   const served=uniq(S.srv.filter(k=>BLK[k]!=null&&BLK[k]!==S.id).map(k=>chipB(BLK[k],blkLbl(k))));
   const gs=GENS.filter(G=>!G.out&&G.sub===S.n);
   const mt=S.n===1?SUBS.slice(1).map(B=>({k:"m:"+B.n,l:"→ S"+B.n,c:h6(TYPEC.mt)})):[{k:"m:"+S.n,l:"Alimentador desde S1",c:h6(TYPEC.mt)},chipS(SUBS[0])];
-  return {key:"s:"+S.n,kind:"Subestación"+(S.n===1?" principal":""),title:"S"+S.n+" · "+esc(S.b),sub:fint(S.k)+" kVA · "+(hv?"44 → 13,2 kV":"13,2 kV → 208 V"),col:h6(S.col),hlc:0xc4d300,ringc:S.col,rows,notes,focus:S,
+  return {key:"s:"+S.n,kind:"Subestación"+(S.n===1?" principal":""),title:"S"+S.n+", "+esc(S.b),sub:fint(S.k)+" kVA, "+(hv?"44 → 13,2 kV":"13,2 kV → 208 V"),col:h6(S.col),hlc:0xc4d300,ringc:S.col,rows,notes,focus:S,
    warn:S.loc==="sup"?"Ubicación supuesta (por confirmar)":S.loc==="pend"?"Ubicación aproximada (por confirmar)":"",
    groups:[{t:"Edificio que la aloja",items:S.id!=null?[chipB(S.id)]:[]},{t:"Bloques que atiende",items:served},{t:S.n===1?"Alimentadores MT 13,2 kV":"Alimentación MT",items:mt},{t:"Grupos electrógenos",items:gs.map(chipG)}],
    rel:(S.id!=null?[["b:"+S.id,S.col]]:[]).concat(served.map(i=>[i.k,S.col]),gs.map(G=>["g:"+G.n,0x455a64])),
@@ -1111,21 +1111,21 @@ function sEnt(S){const hv=S.v.startsWith("44"),y=v=>v==null?"N/A":esc(v);
    build:()=>objsOf(layers.subs.objs,u=>u.sub===S),vis:()=>layers.subs.objs[0].visible};}
 function gEnt(G){const S=G.sub?SUBS[G.sub-1]:null;
   const rows=[["Potencia",fint(G.kw)+" kW"],["Marca / modelo",esc(G.mk)],["Ubicación",esc(G.b)]];if(G.mt)rows.push(["Nivel","media tensión"]);if(S)rows.push(["Respalda a","S"+S.n+" ("+esc(S.b)+")"]);
-  const notes=["Ubicación: "+(G.loc==="ok"?"edificio confirmado por el nombre del bloque":"edificio <b>supuesto</b> (por confirmar)")+(G.note?" · "+esc(G.note):"")+(G.xl?" · "+esc(G.xl):"")+(G.ext?" · shelter exterior junto al Bloque 19 (posición aproximada)":"")];
-  return {key:"g:"+G.n,kind:"Grupo electrógeno diésel",title:"G"+G.n+" · "+fint(G.kw)+" kW",sub:esc(G.mk),col:"#455a64",hlc:0xc4d300,rows,notes,
+  const notes=["Ubicación: "+(G.loc==="ok"?"edificio confirmado por el nombre del bloque":"edificio <b>supuesto</b> (por confirmar)")+(G.note?", "+esc(G.note):"")+(G.xl?", "+esc(G.xl):"")+(G.ext?", shelter exterior junto al Bloque 19 (posición aproximada)":"")];
+  return {key:"g:"+G.n,kind:"Grupo electrógeno diésel",title:"G"+G.n+", "+fint(G.kw)+" kW",sub:esc(G.mk),col:"#455a64",hlc:0xc4d300,rows,notes,
    warn:G.loc==="sup"?"Ubicación supuesta (por confirmar)":G.xl?"Potencia distinta a la del Excel de subestaciones":"",
    groups:[{t:"Respalda a",items:S?[chipS(S)]:[]},{t:"Edificio",items:G.id!=null?[chipB(G.id)]:[]}],
    rel:S?[["s:"+S.n,S.col]]:[],lbl:S?[G,S]:[G],ref:G,
    build:()=>objsOf(layers.gens.objs,u=>u.gen===G),vis:()=>layers.gens.objs[0].visible};}
 function pEnt(i){const P=SOL[i],tdc=SOL.reduce((a,p)=>a+p.dc,0),tac=SOL.reduce((a,p)=>a+p.ac,0);
-  return {key:"p:"+i,kind:"Planta solar",title:esc(P.b),sub:fmt(P.dc,2)+" kWp DC · "+fint(P.ac)+" kW AC",col:"#fbc02d",hlc:0xc4d300,
-   rows:[["Potencia DC",fmt(P.dc,2)+" kWp"],["Potencia AC",fint(P.ac)+" kW"],["Relación DC/AC",fmt(P.dc/P.ac,2)],["Área esquemática","≈ "+fint(Math.round(P.area))+" m²",1],["Total de las 3 plantas",fmt(tdc,2)+" kWp DC · "+fint(tac)+" kW AC",1]],
+  return {key:"p:"+i,kind:"Planta solar",title:esc(P.b),sub:fmt(P.dc,2)+" kWp DC, "+fint(P.ac)+" kW AC",col:"#fbc02d",hlc:0xc4d300,
+   rows:[["Potencia DC",fmt(P.dc,2)+" kWp"],["Potencia AC",fint(P.ac)+" kW"],["Relación DC/AC",fmt(P.dc/P.ac,2)],["Área esquemática","≈ "+fint(Math.round(P.area))+" m²",1],["Total de las 3 plantas",fmt(tdc,2)+" kWp DC, "+fint(tac)+" kW AC",1]],
    notes:["Los paneles se dibujan de forma esquemática sobre la cubierta (≈ 5,5 m² por kWp); no es la distribución real del campo solar."],
    groups:[{t:"Edificio",items:[chipB(P.id)]},{t:"Otras plantas",items:SOL.map((_,j)=>j).filter(j=>j!==i).map(chipP)}],
    rel:[["b:"+P.id,0xffd54f]],lbl:[P],ref:P,
    build:()=>objsOf(layers.solar.objs,u=>u.sol===P),vis:()=>layers.solar.objs[0].visible};}
 function mEnt(n){const A=SUBS[0],B=SUBS[n-1],o=layers.mt13.objs.find(o=>o.userData.link==="13"&&o.userData.b===B),d=o?o.userData.d:0;
-  return {key:"m:"+n,kind:"Alimentador MT 13,2 kV",title:"S1 → S"+n,sub:"media tensión · ≈ "+fmt(d,0)+" m en planta",col:h6(TYPEC.mt),hlc:0xc4d300,noRing:true,
+  return {key:"m:"+n,kind:"Alimentador MT 13,2 kV",title:"S1 → S"+n,sub:"media tensión, ≈ "+fmt(d,0)+" m en planta",col:h6(TYPEC.mt),hlc:0xc4d300,noRing:true,
    rows:[["Origen","S1 (principal, "+fint(A.k)+" kVA)"],["Destino","S"+n+" ("+esc(B.b)+", "+fint(B.k)+" kVA)"],["Tensión","13,2 kV"]],
    notes:["Topología indicada por el usuario: la subestación principal alimenta a todas las demás. El trazado es esquemático, no la ruta real de los cables."],
    groups:[{t:"Subestaciones",items:[chipS(A),chipS(B)]}],
@@ -1138,7 +1138,7 @@ function qEnt(n,blk){const S=SUBS[n-1],dst=BLK[blk];
    groups:[{t:"Subestación origen",items:[chipS(S)]},{t:"Destino",items:dst!=null?[chipB(dst,blkLbl(blk))]:[]}],
    rel:[["s:"+n,S.col]].concat(dst!=null?[["b:"+dst,S.col]]:[]),lbl:[S],
    build:()=>objsOf(layers.bt.objs,u=>u.link==="BT"&&u.a===S&&u.blk===blk),vis:()=>layers.bt.objs[0].visible};}
-function brEnt(){return {key:"br",kind:"Puente peatonal",title:"Av. Las Vegas (aprox.)",sub:"Bloque 38 ↔ Bloque 1 · ≈ "+fmt(BR.len,0)+" m",col:"#8a95a3",hlc:0xc4d300,noRing:true,
+function brEnt(){return {key:"br",kind:"Puente peatonal",title:"Av. Las Vegas (aprox.)",sub:"Bloque 38 ↔ Bloque 1, ≈ "+fmt(BR.len,0)+" m",col:"#8a95a3",hlc:0xc4d300,noRing:true,
   rows:[["Longitud en el modelo","≈ "+fmt(BR.len,0)+" m"]],
   notes:["Escalera orientada al sur en el lado del campus (junto a Bloque 38); cruza la Av. Las Vegas y se une al Bloque 1 (Idiomas EAFIT). La prensa (2017) reporta 110 m. Trazado según el plano del campus; altura, pilas y escalera son aproximadas."],
   groups:[],rel:[],build:()=>layers.bridge.objs.filter(o=>o.isMesh),vis:()=>layers.bridge.objs[0].visible};}
@@ -1164,7 +1164,7 @@ function panel(e,P){
   const det=(more.length||notes)?'<details class="dt"><summary>Más datos y notas</summary>'+(more.length?kv(more):"")+notes+"</details>":"";
   info.innerHTML='<div class="ip pin" style="--c:'+e.col+'"><div class="sh"><i class="dot" style="background:'+e.col+'"></i><div class="sx"><div class="kd">'+e.kind+'</div><div class="st">'+e.title+"</div>"+(e.sub?'<div class="sk">'+e.sub+"</div>":"")+'</div><button class="x" data-a="x" title="Cerrar (Esc)" aria-label="Cerrar">✕</button></div>'
    +(e.warn?'<div class="wn">⚠ '+e.warn+"</div>":"")+(main.length?kv(main):"")+groups+det
-   +'<div class="ft"><span>X '+fmt(x)+" · Y "+fmt(y)+" · Z "+fmt(z,2)+" m<br>E "+fmt(E)+" · N "+fmt(N)+' (UTM 18N)</span><button data-a="fly" title="Acercar la cámara (o doble clic)">Enfocar</button></div></div>';
+   +'<div class="ft"><span>X '+fmt(x)+", Y "+fmt(y)+", Z "+fmt(z,2)+" m<br>E "+fmt(E)+", N "+fmt(N)+' (UTM 18N)</span><button data-a="fly" title="Acercar la cámara (o doble clic)">Enfocar</button></div></div>';
   info.scrollTop=0;}
 // ---- selección / hover ----
 function focusLabels(e){LFOC=e&&e.lbl?new Set(e.lbl):null;for(const l of LBL)if(l.ref)l.el.classList.toggle("sel",!!e&&l.ref===e.ref);}
@@ -1213,7 +1213,7 @@ function hoverNow(){hvT=0;const e=hvE;if(!e||!SEL.on)return;
   if(!h||k.charAt(0)==="x"||k.charAt(0)==="t"){setHover(null);tip.style.display="none";cv.style.cursor="";return;}
   const q=getEnt(k);if(!q){setHover(null);tip.style.display="none";return;}
   cv.style.cursor="pointer";if(q!==SEL.cur)setHover(q);else setHover(null);
-  tip.innerHTML='<span class="tk">'+q.kind+'</span> '+q.title+(q.sub?'<span> · '+q.sub+"</span>":"");tip.style.display="block";tip.style.transform="translate("+Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+"px,"+(e.clientY+18)+"px)";}
+  tip.innerHTML='<span class="tk">'+q.kind+'</span> '+q.title+(q.sub?'<span>, '+q.sub+"</span>":"");tip.style.display="block";tip.style.transform="translate("+Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+"px,"+(e.clientY+18)+"px)";}
 cv.addEventListener("pointermove",e=>{if(!SEL.on||e.pointerType==="touch"||e.buttons){if(e.buttons){tip.style.display="none";}return;}
   hvE=e;tip.style.transform="translate("+Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+"px,"+(e.clientY+18)+"px)";if(!hvT)hvT=setTimeout(hoverNow,66);});
 cv.addEventListener("pointerleave",()=>{hvE=null;tip.style.display="none";cv.style.cursor="";setHover(null);});
@@ -1356,9 +1356,9 @@ const needle=$("needle");
   const pk=PK[di];g+=`<circle cx="${X(pk+.5).toFixed(1)}" cy="${Y(DEM[base+pk]).toFixed(1)}" r="3" fill="none" stroke="var(--acc)" stroke-width="1.4"/>`;
   g+=`<g id="dmMk"><line y1="${TP}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1" opacity=".45"/><circle r="4.6" fill="var(--acc)" stroke="#fff" stroke-width="1.8"/></g>`;
   C.innerHTML=g;
-  const d=new Date(Date.UTC(2025,7,1+di));$$("dmL1").textContent=(isWE[di]?"Fin de semana":"Día laborable")+" · "+d.getUTCDate()+"/"+(d.getUTCMonth()+1);
+  const d=new Date(Date.UTC(2025,7,1+di));$$("dmL1").textContent=(isWE[di]?"Fin de semana":"Día laborable")+", "+d.getUTCDate()+"/"+(d.getUTCMonth()+1);
   $$("dmL2").textContent=isWE[di]?"promedio fines de semana":"promedio días laborables";
-  $$("dmPk").textContent=f0.format(mx)+" kW · "+pad(pk)+":00";$$("dmMn").textContent=f0.format(MN[di])+" kW";
+  $$("dmPk").textContent=f0.format(mx)+" kW, "+pad(pk)+":00";$$("dmMn").textContent=f0.format(MN[di])+" kW";
   $$("dmE").textContent=f1.format(E[di]/1000)+" MWh";$$("dmFc").textContent=Math.round(E[di]/24/mx*100)+" %";
   // marcador del año
   const ymx=EMAX*1.04;let yp=E.map((v,i)=>(i?"L":"M")+(4+(W-8)*(i+.5)/N).toFixed(1)+","+(46-40*v/ymx).toFixed(1)).join("");
@@ -1414,7 +1414,7 @@ const needle=$("needle");
  const EL={tb:$$("tb"),layers:$$("layers"),dm:$$("dm"),info:$$("info")};
  const side=$$("side");if(side){body.append(EL.tb,EL.layers);side.remove();}
  for(const k of ALL){EL[k].classList.add("pane");EL[k].classList.remove("col","sx");}
- const brand=document.createElement("div");brand.id="brand";brand.className="p";brand.innerHTML='<div class="bl">E</div><div><b>EAFIT y entorno</b><span>Gemelo digital · modelo IFC</span></div>';/* sin recuadro de marca */
+ const brand=document.createElement("div");brand.id="brand";brand.className="p";brand.innerHTML='<div class="bl">E</div><div><b>EAFIT y entorno</b><span>Gemelo digital, modelo IFC</span></div>';/* sin recuadro de marca */
  const DEF={L:["tb"],R:["dm","layers","info"],act:{L:"tb",R:"dm"},w:{L:340,R:350},fold:{L:0,R:0}};
  let S=JSON.parse(JSON.stringify(DEF));
  try{const t=JSON.parse(localStorage.getItem("eafit-dock4")||"null");if(t&&Array.isArray(t.L)&&Array.isArray(t.R)&&[...t.L,...t.R].slice().sort().join()===ALL.slice().sort().join()){S.L=t.L;S.R=t.R;Object.assign(S.act,t.act||{});Object.assign(S.w,t.w||{});Object.assign(S.fold,t.fold||{});}}catch(e){}
@@ -1440,7 +1440,7 @@ const needle=$("needle");
    S.act[d]=act||S.act[d];
    const x=D[d];x.e.classList.toggle("empty",!vs.length);x.e.classList.toggle("fold",!!folded(d)&&vs.length>0);
    x.t.textContent="";
-   for(const id of vs){const b=document.createElement("button");b.type="button";b.className="tab"+(id===act?" on":"");b.dataset.id=id;b.setAttribute("role","tab");b.setAttribute("aria-selected",id===act?"true":"false");b.textContent=NAME[id];b.title=narrow?NAME[id]:NAME[id]+" · arrastra para mover o reordenar";x.t.appendChild(b);}
+   for(const id of vs){const b=document.createElement("button");b.type="button";b.className="tab"+(id===act?" on":"");b.dataset.id=id;b.setAttribute("role","tab");b.setAttribute("aria-selected",id===act?"true":"false");b.textContent=NAME[id];b.title=narrow?NAME[id]:NAME[id]+", arrastra para mover o reordenar";x.t.appendChild(b);}
    if(vs.length){const f=document.createElement("button");f.type="button";f.className="dkf";f.textContent=folded(d)?"▾":"▴";f.title=folded(d)?"Desplegar panel":"Plegar panel";f.setAttribute("aria-label",f.title);x.t.appendChild(f);}
    for(const id of ids){const el=EL[id];if(el.parentNode!==x.b)x.b.appendChild(el);el.classList.toggle("act",id===act&&vs.length>0);}
   }
