@@ -446,6 +446,10 @@ button.tg[data-on="1"]::before{box-shadow:none}
 :root:root .lb{background:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,0) 62%),rgba(255,252,244,.4);color:var(--ink);border-color:rgba(255,255,255,.7);border-radius:9px;padding:1px 9px;line-height:18px;font-weight:650;box-shadow:0 4px 14px rgba(20,55,55,.15),inset 0 1px 0 rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5)}
 :root:root .lb.tc{border-left-color:var(--tc);padding-left:7px}
 :root:root .lb.sel{background:var(--ink);color:#fff;border-color:var(--ink);border-left-color:var(--tc)}
+
+/* ===== barra superior sin interruptores ni «Acerca»; Capas solo red eléctrica ===== */
+#views .g.tgs,#views .g.r,#flowBtn,#selBtn,#lbBtn,#dmBtn,#theme,#aboutBtn{display:none!important}
+.lgs.xh{display:none!important}
 </style>
 </head>
 <body>
@@ -1487,6 +1491,10 @@ const needle=$("needle");
  window.addEventListener("resize",setBW);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setBW);
  render();
 }
+
+// Capas: solo la sección de red eléctrica
+{const root=document.getElementById("lg")||document;
+ root.querySelectorAll(".lgs").forEach(s=>{const t=s.querySelector(".lgt");if(!t||!/Red el[eé]ctrica/i.test(t.textContent))s.classList.add("xh");});}
 (function loop(now){requestAnimationFrame(loop);
   if(tw){const k=Math.min(1,(now-tw.t0)/tw.d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
    cam.position.lerpVectors(tw.p0,tw.p1,e);ctl.target.lerpVectors(tw.q0,tw.q1,e);if(k>=1)tw=null;dirty=true;}
