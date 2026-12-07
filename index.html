@@ -450,6 +450,28 @@ button.tg[data-on="1"]::before{box-shadow:none}
 /* ===== barra superior sin interruptores ni «Acerca»; Capas solo red eléctrica ===== */
 #views .g.tgs,#views .g.r,#flowBtn,#selBtn,#lbBtn,#dmBtn,#theme,#aboutBtn{display:none!important}
 .lgs.xh{display:none!important}
+
+/* ===== CO₂ y matriz ===== */
+.dock #co2.act,.dock #mx.act{display:flex;flex-direction:column;gap:10px}
+.dock .ph{padding:0 2px}.dock .ph h2{font-size:15px;font-weight:750;margin:0}.dock .ph .ds{font-size:11px;color:var(--mute);line-height:1.35}
+.dock .hc{display:flex;align-items:flex-end;gap:10px;padding:14px 16px;border-radius:18px;background:var(--flat)}
+.dock .hc .big{font-size:54px;font-weight:800;letter-spacing:-.04em;line-height:.95;color:var(--acc);font-variant-numeric:tabular-nums}
+.dock .hc .un{font-size:15px;font-weight:700;margin-left:4px;color:var(--mute)}
+.dock .hq{margin-left:auto;text-align:right;font-size:12px;line-height:1.35;color:var(--mute)}
+.dock .hq b{display:block;font-size:12.5px;color:var(--ink);font-weight:700}
+.dock .cc{background:var(--flat);border-radius:18px;padding:10px 12px 8px}
+.dock .ct{font-size:10px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.dock .cc svg{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.dock #coS,.dock #mxS{cursor:crosshair}.dock #coM rect.mb{cursor:pointer}
+.dock .lg2{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mute);margin-top:2px;flex-wrap:wrap}
+.dock .lg2 .bx{width:12px;height:10px;border-radius:3px;background:var(--acc);opacity:.45}
+.dock .lg2 .ln{width:16px;height:0;border-top:2px solid #e0875a;margin-left:8px}
+.dock .sg b small{font-size:11px;font-weight:650;color:var(--mute);margin-left:3px;letter-spacing:0}
+.dock .note{font-size:11px;color:var(--mute);line-height:1.45;margin:0 2px}
+.mxr{display:grid;grid-template-columns:12px 1fr auto auto;gap:4px 8px;align-items:center;font-size:12.5px;padding:2px 0}
+.mxr i{width:11px;height:11px;border-radius:3px}.mxr em{font-style:normal;font-weight:750;text-align:right;min-width:44px;font-variant-numeric:tabular-nums}
+.mxr span:last-child{color:var(--mute);text-align:right;min-width:62px;font-variant-numeric:tabular-nums}
+.dkt{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1375,7 +1397,7 @@ const needle=$("needle");
   $$("dmV").textContent=f0.format(v);$$("dmH").textContent="hora "+pad(h)+":00 – "+pad(h+1)+":00";
   const ref=(isWE[di]?WE:WD)[h],dl=(v/ref-1)*100,e=$$("dmD");e.textContent=(dl>=0?"▲ +":"▼ ")+Math.round(dl)+" % vs. promedio del tipo de día";e.className=dl>=0?"up":"dn";
   $$("dmW").style.display=v<100?"block":"none";}
- window.__dm=upd;
+ window.__dm=upd;window.__DEM=DEM;
  // arrastrar sobre la curva = cambiar la hora; sobre la barra anual = cambiar el día
  const scrub=(el,fn)=>{let on=false;const go=ev=>{const r=el.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*W;if(T.TL.play)T.setPlay(false);fn(x);};
   el.addEventListener("pointerdown",ev=>{on=true;try{el.setPointerCapture(ev.pointerId)}catch(e){}go(ev);});el.addEventListener("pointermove",ev=>{if(on)go(ev);});
@@ -1410,12 +1432,16 @@ const needle=$("needle");
 
 // ===== docks con pestañas ajustables =====
 {const $$=id=>document.getElementById(id),body=document.body;
- const NAME={tb:"Tiempo",layers:"Capas",dm:"Demanda",info:"Selección"},ALL=["tb","layers","dm","info"];
- const EL={tb:$$("tb"),layers:$$("layers"),dm:$$("dm"),info:$$("info")};
+ 
+ const NAME={tb:"Tiempo",layers:"Capas",dm:"Demanda",co2:"CO₂",mx:"Matriz",info:"Selección"},ALL=["tb","layers","dm","co2","mx","info"];
+ const mkPane=(id,html)=>{const e=document.createElement("div");e.id=id;e.className="p";e.innerHTML=html;body.appendChild(e);return e;};
+ mkPane("co2",'<div class="ph"><h2>Impacto de CO₂ por la red</h2><div class="ds">Emisiones indirectas de la electricidad que el campus toma de la red</div></div><div class="hc"><div><span class="big" id="coV">0</span><span class="un">kg CO₂</span></div><div class="hq"><b id="coH"></b><span id="coF"></span></div></div><div class="sg" id="coT"></div><div class="cc"><div class="ct">Emisiones hora a hora</div><svg id="coS" viewBox="0 0 340 150" role="img" aria-label="Emisiones de CO2 por hora"></svg><div class="lg2"><i class="bx"></i>kg de CO₂ por hora<i class="ln"></i>factor de la red, g/kWh</div></div><div class="cc"><div class="ct">Mes a mes, toneladas de CO₂</div><svg id="coM" viewBox="0 0 340 112" role="img" aria-label="Emisiones de CO2 por mes"></svg></div><p class="note" id="coN">Cargando la matriz de generación…</p>');
+ mkPane("mx",'<div class="ph"><h2>Matriz de generación de Colombia</h2><div class="ds">Sistema interconectado nacional en la hora seleccionada</div></div><div class="hc"><div><span class="big" id="mxV">0</span><span class="un">MW</span></div><div class="hq"><b id="mxH"></b><span id="mxD"></span></div></div><div class="cc"><div class="ct">Aporte por tecnología</div><svg id="mxB" viewBox="0 0 340 16" role="img" aria-label="Participación por tecnología"></svg><div id="mxR"></div></div><div class="sg" id="mxT"></div><div class="cc"><div class="ct">Perfil del día, participación %</div><svg id="mxS" viewBox="0 0 340 140" role="img" aria-label="Participación por tecnología a lo largo del día"></svg></div><p class="note">Generación horaria del sistema por tecnología. Las emisiones se calculan por combustión con los factores de MinAmbiente; hidráulica, eólica, solar y biomasa llevan factor 0.</p>');
+ const EL={tb:$$("tb"),layers:$$("layers"),dm:$$("dm"),co2:$$("co2"),mx:$$("mx"),info:$$("info")};
  const side=$$("side");if(side){body.append(EL.tb,EL.layers);side.remove();}
  for(const k of ALL){EL[k].classList.add("pane");EL[k].classList.remove("col","sx");}
  const brand=document.createElement("div");brand.id="brand";brand.className="p";brand.innerHTML='<div class="bl">E</div><div><b>EAFIT y entorno</b><span>Gemelo digital, modelo IFC</span></div>';/* sin recuadro de marca */
- const DEF={L:["tb"],R:["dm","layers","info"],act:{L:"tb",R:"dm"},w:{L:340,R:350},fold:{L:0,R:0}};
+ const DEF={L:["tb"],R:["dm","co2","mx","layers","info"],act:{L:"tb",R:"dm"},w:{L:340,R:350},fold:{L:0,R:0}};
  let S=JSON.parse(JSON.stringify(DEF));
  try{const t=JSON.parse(localStorage.getItem("eafit-dock4")||"null");if(t&&Array.isArray(t.L)&&Array.isArray(t.R)&&[...t.L,...t.R].slice().sort().join()===ALL.slice().sort().join()){S.L=t.L;S.R=t.R;Object.assign(S.act,t.act||{});Object.assign(S.w,t.w||{});Object.assign(S.fold,t.fold||{});}}catch(e){}
  S.L=S.L.filter(i=>i==="tb");S.R=S.R.filter(i=>i!=="tb");if(!S.L.length)S.L=["tb"];const save=()=>{try{localStorage.setItem("eafit-dock4",JSON.stringify(S))}catch(e){}};
@@ -1495,6 +1521,76 @@ const needle=$("needle");
 // Capas: solo la sección de red eléctrica
 {const root=document.getElementById("lg")||document;
  root.querySelectorAll(".lgs").forEach(s=>{const t=s.querySelector(".lgt");if(!t||!/Red el[eé]ctrica/i.test(t.textContent))s.classList.add("xh");});}
+
+// ===== CO2 y matriz de generación (siguen la fecha y la hora de la pestaña Tiempo) =====
+{const T=window.__tl,$$=id=>document.getElementById(id),DEM=window.__DEM;
+ const G=[["agua","Hidráulica","#3f86c0"],["viento","Eólica","#6cb7a8"],["solar","Solar","#f0b429"],["bio","Biomasa y biogás","#8aa860"],["gas","Gas natural","#e0875a"],["carbon","Carbón","#6b6762"],["liq","Combustibles líquidos","#a8553a"]];
+ const NC=9,NG=7,ND=365,MES=["Ago","Sep","Oct","Nov","Dic","Ene","Feb","Mar","Abr","May","Jun","Jul"];
+ const f0=new Intl.NumberFormat("es-CO",{maximumFractionDigits:0}),f1=new Intl.NumberFormat("es-CO",{minimumFractionDigits:1,maximumFractionDigits:1});
+ const pad=n=>String(n).padStart(2,"0"),co2=$$("co2"),mx=$$("mx");
+ let MV=null,FAC=null,TOT=null,DKG=null,CUM=null,MKG=null,MST=null,PER=0;
+ const tile=(l,v,u)=>`<div><span>${l}</span><b>${v}${u?`<small>${u}</small>`:""}</b></div>`;
+ const nice=v=>{const p=Math.pow(10,Math.floor(Math.log10(v||1))),m=v/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;};
+ const mon=d=>{const x=new Date(Date.UTC(2025,7,1+d));return (x.getUTCMonth()+5)%12;};
+ function load(txt){
+  const L=txt.trim().split("\n");const n=L.length-1;MV=new Float32Array(n*NC);
+  for(let i=1;i<=n;i++){const p=L[i].split(",");for(let k=0;k<NC;k++)MV[(i-1)*NC+k]=+p[k]||0;}
+  FAC=new Float32Array(n);TOT=new Float32Array(n);
+  for(let r=0;r<n;r++){let t=0;for(let k=0;k<8;k++)t+=MV[r*NC+k];TOT[r]=t;FAC[r]=t?MV[r*NC+8]/t:0;}
+  DKG=new Float64Array(ND);CUM=new Float64Array(ND+1);MKG=new Float64Array(12);MST=new Array(12).fill(-1);
+  for(let d=0;d<ND;d++){let s=0;for(let h=0;h<24;h++)s+=DEM[d*24+h]*FAC[d*24+h];DKG[d]=s;CUM[d+1]=CUM[d]+s;const m=mon(d);MKG[m]+=s;if(MST[m]<0)MST[m]=d;}
+  PER=CUM[ND];
+  $$("coN").innerHTML=`Demanda horaria de la subestación principal por el factor de emisión de la red en esa hora. Periodo completo: ${f1.format(PER/1000)} t de CO₂ por ${f0.format(DEM.reduce((a,b)=>a+b,0)/1000)} MWh, factor medio ${f0.format(PER/DEM.reduce((a,b)=>a+b,0)*1000)} g/kWh. Es combustión del sistema eléctrico (MinAmbiente), sin ciclo de vida ni pérdidas de la red, y no descuenta la solar propia.`;
+  upd2();
+ }
+ function pos(){const TL=T.TL,di=Math.min(ND-1,Math.max(0,Math.floor(TL.day))),t=TL.min/60,h=Math.min(23,Math.floor(t));return {di,t,h,r:di*24+h};}
+ const dateTxt=()=>{const e=$$("tbDate");return e?e.textContent:"";};
+ function drawCo2(){
+  const {di,t,h,r}=pos(),b=di*24,kg=[],fc=[];let tot=0,mk=0,fmin=1e9,fmax=0,part=0;
+  for(let i=0;i<24;i++){const k=DEM[b+i]*FAC[b+i],g=FAC[b+i]*1000;kg.push(k);fc.push(g);tot+=k;mk=Math.max(mk,k);fmin=Math.min(fmin,g);fmax=Math.max(fmax,g);if(i<=h)part+=k;}
+  const gen=TOT[r],ren=gen?(MV[r*NC]+MV[r*NC+1]+MV[r*NC+2]+MV[r*NC+3])/gen*100:0;
+  $$("coV").textContent=f0.format(kg[h]);$$("coH").textContent=`${pad(h)}:00 – ${pad(h+1)}:00`;$$("coF").textContent=`${f0.format(DEM[r])} kW × ${f0.format(fc[h])} g/kWh`;
+  $$("coT").innerHTML=tile("Factor de la red",f0.format(fc[h]),"g/kWh")+tile("Energía renovable",f0.format(ren),"%")+tile("CO₂ del día",f1.format(tot/1000),"t")+tile("Acumulado",f1.format((CUM[di]+part)/1000),"t");
+  const x0=36,x1=334,y0=14,yb=118,ym=nice(mk),bw=(x1-x0)/24;let o="";
+  o+=`<line x1="${x0}" x2="${x1}" y1="${yb}" y2="${yb}" stroke="var(--line)"/><line x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="32" y="${y0+3}" text-anchor="end" font-size="9" fill="var(--mute)">${f0.format(ym)}</text><text x="32" y="${yb}" text-anchor="end" font-size="9" fill="var(--mute)">0</text>`;
+  for(let i=0;i<24;i++){const hh=kg[i]/ym*(yb-y0);o+=`<rect x="${(x0+i*bw+1).toFixed(1)}" y="${(yb-hh).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${hh.toFixed(1)}" rx="2" fill="${i===h?"var(--fill)":"var(--acc)"}" opacity="${i===h?1:.38}"/>`;}
+  o+=`<path d="${fc.map((g,i)=>(i?"L":"M")+(x0+(i+.5)*bw).toFixed(1)+","+(yb-6-(g-fmin)/(fmax-fmin+1e-9)*(yb-y0-14)).toFixed(1)).join("")}" fill="none" stroke="#e0875a" stroke-width="1.7" stroke-linejoin="round"/>`;
+  const mxp=(x0+Math.min(24,t)/24*(x1-x0)).toFixed(1);o+=`<line x1="${mxp}" x2="${mxp}" y1="${y0-4}" y2="${yb}" stroke="var(--ink)" stroke-width="1.2" opacity=".55"/>`;
+  for(const q of[0,6,12,18,24])o+=`<text x="${(x0+q/24*(x1-x0)).toFixed(1)}" y="134" text-anchor="${q?q===24?"end":"middle":"start"}" font-size="9" fill="var(--mute)">${q} h</text>`;
+  $$("coS").innerHTML=o;
+  const mm=mon(di),mmx=nice(Math.max(...MKG)),bx0=8,bx1=332,bb=(bx1-bx0)/12;let p="";
+  p+=`<line x1="${bx0}" x2="${bx1}" y1="84" y2="84" stroke="var(--line)"/>`;
+  for(let m=0;m<12;m++){const hh=MKG[m]/mmx*64,sel=m===mm;p+=`<rect class="mb" data-m="${m}" x="${(bx0+m*bb+3).toFixed(1)}" y="${(84-hh).toFixed(1)}" width="${(bb-6).toFixed(1)}" height="${hh.toFixed(1)}" rx="3" fill="${sel?"var(--fill)":"var(--acc)"}" opacity="${sel?1:.38}"/><text x="${(bx0+(m+.5)*bb).toFixed(1)}" y="98" text-anchor="middle" font-size="9" fill="var(--${sel?"ink":"mute"})" font-weight="${sel?700:500}">${MES[m]}</text>`;if(sel)p+=`<text x="${(bx0+(m+.5)*bb).toFixed(1)}" y="${(84-hh-4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="750" fill="var(--ink)">${f1.format(MKG[m]/1000)}</text>`;}
+  $$("coM").innerHTML=p;
+ }
+ function drawMx(){
+  const {di,t,h,r}=pos(),b=r*NC,tot=TOT[r],g=[];for(let i=0;i<NG;i++)g.push(MV[b+i]);
+  $$("mxV").textContent=f0.format(tot);$$("mxH").textContent=`${pad(h)}:00 – ${pad(h+1)}:00`;$$("mxD").textContent=dateTxt();
+  let o="",x=0;for(let i=0;i<NG;i++){const w=tot?g[i]/tot*340:0;if(w>0){o+=`<rect x="${x.toFixed(1)}" y="0" width="${Math.max(0,w).toFixed(1)}" height="16" fill="${G[i][2]}"/>`;x+=w;}}
+  $$("mxB").innerHTML=`<clipPath id="mxc"><rect width="340" height="16" rx="5"/></clipPath><g clip-path="url(#mxc)">${o}</g>`;
+  const ord=g.map((v,i)=>i).sort((a,c)=>g[c]-g[a]).filter(i=>g[i]>0.05);
+  $$("mxR").innerHTML=`<div style="height:8px"></div>`+ord.map(i=>`<div class="mxr"><i style="background:${G[i][2]}"></i><span>${G[i][1]}</span><em>${f1.format(tot?g[i]/tot*100:0)} %</em><span>${f0.format(g[i])} MW</span></div>`).join("");
+  const ren=tot?(g[0]+g[1]+g[2]+g[3])/tot*100:0,fos=tot?(g[4]+g[5]+g[6])/tot*100:0;
+  $$("mxT").innerHTML=tile("Renovables y biogénicas",f1.format(ren),"%")+tile("Térmica fósil",f1.format(fos),"%")+tile("Factor de la red",f0.format(FAC[r]*1000),"g/kWh")+tile("CO₂ del sistema",f0.format(MV[b+8]),"t/h");
+  const x0=30,x1=334,y0=8,yb=114,cum=new Float64Array(24),bw=(x1-x0)/24;let s="";
+  for(let i=0;i<NG;i++){const top=[],bot=[];for(let k=0;k<24;k++){const rr=di*24+k,tt=TOT[rr]||1,v=MV[rr*NC+i]/tt;const lo=cum[k];cum[k]+=v;const X=x0+(k+.5)*bw;top.push(X.toFixed(1)+","+(yb-cum[k]*(yb-y0)).toFixed(1));bot.push(X.toFixed(1)+","+(yb-lo*(yb-y0)).toFixed(1));}
+   s+=`<path d="M${top.join("L")}L${bot.reverse().join("L")}Z" fill="${G[i][2]}" opacity=".93"/>`;}
+  s+=`<line x1="${x0}" x2="${x1}" y1="${yb}" y2="${yb}" stroke="var(--line)"/>`;
+  for(const q of[0,50,100])s+=`<text x="26" y="${(yb-q/100*(yb-y0)+3).toFixed(1)}" text-anchor="end" font-size="9" fill="var(--mute)">${q} %</text>`;
+  const mxp=(x0+Math.min(24,t)/24*(x1-x0)).toFixed(1);s+=`<line x1="${mxp}" x2="${mxp}" y1="${y0-4}" y2="${yb}" stroke="var(--ink)" stroke-width="1.3" opacity=".7"/>`;
+  for(const q of[0,6,12,18,24])s+=`<text x="${(x0+q/24*(x1-x0)).toFixed(1)}" y="130" text-anchor="${q?q===24?"end":"middle":"start"}" font-size="9" fill="var(--mute)">${q} h</text>`;
+  $$("mxS").innerHTML=s;
+ }
+ function upd2(){if(!MV)return;if(co2.classList.contains("act"))drawCo2();if(mx.classList.contains("act"))drawMx();}
+ const prev=window.__dm;window.__dm=function(){if(prev)prev();upd2();};
+ const mo=new MutationObserver(upd2);mo.observe(co2,{attributes:true,attributeFilter:["class"]});mo.observe(mx,{attributes:true,attributeFilter:["class"]});
+ // arrastrar sobre los gráficos cambia la hora; clic en un mes salta a ese mes
+ const scrub=(el,x0,x1)=>{let on=false;const go=ev=>{const r=el.getBoundingClientRect(),X=(ev.clientX-r.left)/r.width*340,t=Math.min(24,Math.max(0,(X-x0)/(x1-x0)*24));if(T.TL.play)T.setPlay(false);T.set(Math.floor(T.TL.day),Math.round(t*60));};
+  el.addEventListener("pointerdown",ev=>{on=true;try{el.setPointerCapture(ev.pointerId)}catch(e){}go(ev);});el.addEventListener("pointermove",ev=>{if(on)go(ev);});el.addEventListener("pointerup",()=>{on=false;});el.addEventListener("pointercancel",()=>{on=false;});};
+  scrub($$("coS"),36,334);scrub($$("mxS"),30,334);
+ $$("coM").addEventListener("click",ev=>{const r=ev.target.closest("rect.mb");if(!r)return;const m=+r.dataset.m;if(MST[m]>=0){if(T.TL.play)T.setPlay(false);T.set(MST[m],T.TL.min);}});
+ fetch("matriz.csv").then(r=>{if(!r.ok)throw new Error("http");return r.text();}).then(load).catch(()=>{$$("coN").textContent="No se pudo cargar la matriz de generación.";});
+}
 (function loop(now){requestAnimationFrame(loop);
   if(tw){const k=Math.min(1,(now-tw.t0)/tw.d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
    cam.position.lerpVectors(tw.p0,tw.p1,e);ctl.target.lerpVectors(tw.q0,tw.q1,e);if(k>=1)tw=null;dirty=true;}
